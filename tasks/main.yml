@@ -39126,7 +39126,7 @@
     -e 2
   ansible.builtin.lineinfile:
     path: '{{ item }}'
-    regexp: ^\s*-e\s+.*$
+    regexp: ^[ \t]*-e.*$
     state: absent
   loop: '{{ find_rules_d.files | map(attribute=''path'') | reject(''equalto'', ''/etc/audit/rules.d/immutable.rules'') | list
     }}'
@@ -39249,9 +39249,9 @@
     files
   ansible.builtin.set_fact:
     immutable_correctly_set: "{{\n  audit_files_content.results\n  | selectattr('content', 'defined')\n  | map(attribute='content')\n\
-      \  | map('b64decode')\n  | select('regex', '^[ \\t]*-e[ \\t]+2[ \\t]*(?:\\n[ \\t]*(?:#[^\\n]*)?)*\\n?\\Z', multiline=True)\n\
-      \  | map('regex_findall', '^[ \\t]*-e[ \\t]+', multiline=True)\n  | map('length')\n  | select('equalto', 1)\n  | list\n\
-      \  | length == 2\n}}"
+      \  | map('b64decode')\n  | select('regex', '^[ \\t]*-e[ \\t]*2[ \\t]*(?:\\n[ \\t]*(?:#[^\\n]*)?)*\\n?\\Z', multiline=True)\n\
+      \  | map('regex_findall', '^[ \\t]*-e', multiline=True)\n  | map('length')\n  | select('equalto', 1)\n  | list\n  |\
+      \ length == 2\n}}"
   when:
   - DISA_STIG_RHEL_08_030121 | bool
   - audit_rules_immutable | bool
@@ -39289,7 +39289,7 @@
 - name: Make the auditd Configuration Immutable - Remove any existing -e option from the target Audit config files
   ansible.builtin.lineinfile:
     path: '{{ item }}'
-    regexp: ^\s*-e\s+.*$
+    regexp: ^[ \t]*-e.*$
     state: absent
   loop:
   - /etc/audit/audit.rules
