@@ -15857,6 +15857,7 @@
   ansible.builtin.getent:
     database: passwd
     split: ':'
+    service: files
   when:
   - DISA_STIG_RHEL_08_010720 | bool
   - accounts_user_interactive_home_directory_defined | bool
@@ -15913,9 +15914,10 @@
   - no_reboot_needed | bool
   - restrict_strategy | bool
   - '"kernel-core" in ansible_facts.packages'
-  - item.value[2]|int >= 1000
-  - item.value[2]|int != 65534
-  - item.value[2]|int < 61184 or item.value[2]|int > 65519
+  - item.value[5] is not regex('/(?:nologin|false)$')
+  - item.value[1]|int >= 1000
+  - item.value[1]|int != 65534
+  - item.value[1]|int < 61184 or item.value[1]|int > 65519
   - not item.value[4] | regex_search('^\/\w*\/\w{1,}')
   tags:
   - CCE-84036-3
