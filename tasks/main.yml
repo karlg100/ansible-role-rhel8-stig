@@ -36931,33 +36931,6 @@
   - sshd_set_keepalive
 
 - name: Set SSH Client Alive Count Max - Activate changed SSH configuration
-  block:
-  - name: Inspect SSH daemon service state
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - is-active
-      - sshd.service
-    register: _sshd_service_state
-    changed_when: false
-    failed_when: _sshd_service_state.rc not in [0, 3, 4]
-  - name: Validate complete SSH daemon configuration before reload
-    ansible.builtin.command:
-      argv:
-      - /usr/sbin/sshd
-      - -t
-      - -f
-      - /etc/ssh/sshd_config
-    changed_when: false
-    when: _sshd_service_state.rc == 0
-  - name: Reload the running SSH daemon
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - reload
-      - sshd.service
-    changed_when: true
-    when: _sshd_service_state.rc == 0
   when:
   - DISA_STIG_RHEL_08_010200 | bool
   - low_complexity | bool
@@ -36989,6 +36962,33 @@
   - restrict_strategy
   - sshd_set_keepalive
 
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
 - name: Set SSH Client Alive Interval - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -37123,33 +37123,6 @@
   - sshd_set_idle_timeout
 
 - name: Set SSH Client Alive Interval - Activate changed SSH configuration
-  block:
-  - name: Inspect SSH daemon service state
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - is-active
-      - sshd.service
-    register: _sshd_service_state
-    changed_when: false
-    failed_when: _sshd_service_state.rc not in [0, 3, 4]
-  - name: Validate complete SSH daemon configuration before reload
-    ansible.builtin.command:
-      argv:
-      - /usr/sbin/sshd
-      - -t
-      - -f
-      - /etc/ssh/sshd_config
-    changed_when: false
-    when: _sshd_service_state.rc == 0
-  - name: Reload the running SSH daemon
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - reload
-      - sshd.service
-    changed_when: true
-    when: _sshd_service_state.rc == 0
   when:
   - DISA_STIG_RHEL_08_010201 | bool
   - low_complexity | bool
@@ -37183,6 +37156,33 @@
   - restrict_strategy
   - sshd_set_idle_timeout
 
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
 - name: Disable SSH Access via Empty Passwords - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -37308,33 +37308,6 @@
   - sshd_disable_empty_passwords
 
 - name: Disable SSH Access via Empty Passwords - Activate changed SSH configuration
-  block:
-  - name: Inspect SSH daemon service state
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - is-active
-      - sshd.service
-    register: _sshd_service_state
-    changed_when: false
-    failed_when: _sshd_service_state.rc not in [0, 3, 4]
-  - name: Validate complete SSH daemon configuration before reload
-    ansible.builtin.command:
-      argv:
-      - /usr/sbin/sshd
-      - -t
-      - -f
-      - /etc/ssh/sshd_config
-    changed_when: false
-    when: _sshd_service_state.rc == 0
-  - name: Reload the running SSH daemon
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - reload
-      - sshd.service
-    changed_when: true
-    when: _sshd_service_state.rc == 0
   when:
   - DISA_STIG_RHEL_08_020330 | bool
   - high_severity | bool
@@ -37365,6 +37338,33 @@
   - restrict_strategy
   - sshd_disable_empty_passwords
 
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
 - name: Disable GSSAPI Authentication - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -37484,33 +37484,6 @@
   - sshd_disable_gssapi_auth
 
 - name: Disable GSSAPI Authentication - Activate changed SSH configuration
-  block:
-  - name: Inspect SSH daemon service state
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - is-active
-      - sshd.service
-    register: _sshd_service_state
-    changed_when: false
-    failed_when: _sshd_service_state.rc not in [0, 3, 4]
-  - name: Validate complete SSH daemon configuration before reload
-    ansible.builtin.command:
-      argv:
-      - /usr/sbin/sshd
-      - -t
-      - -f
-      - /etc/ssh/sshd_config
-    changed_when: false
-    when: _sshd_service_state.rc == 0
-  - name: Reload the running SSH daemon
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - reload
-      - sshd.service
-    changed_when: true
-    when: _sshd_service_state.rc == 0
   when:
   - DISA_STIG_RHEL_08_010522 | bool
   - low_complexity | bool
@@ -37539,6 +37512,33 @@
   - restrict_strategy
   - sshd_disable_gssapi_auth
 
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
 - name: Disable Kerberos Authentication - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -37649,6 +37649,31 @@
   - sshd_disable_kerb_auth
 
 - name: Disable Kerberos Authentication - Activate changed SSH configuration
+  when:
+  - DISA_STIG_RHEL_08_010521 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_kerb_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
+  tags:
+  - CCE-80898-0
+  - DISA-STIG-RHEL-08-010521
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_kerb_auth
+
   block:
   - name: Inspect SSH daemon service state
     ansible.builtin.command:
@@ -37676,31 +37701,6 @@
       - sshd.service
     changed_when: true
     when: _sshd_service_state.rc == 0
-  when:
-  - DISA_STIG_RHEL_08_010521 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sshd_disable_kerb_auth | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - not ansible_check_mode
-  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
-  tags:
-  - CCE-80898-0
-  - DISA-STIG-RHEL-08-010521
-  - NIST-800-53-AC-17(a)
-  - NIST-800-53-CM-6(a)
-  - NIST-800-53-CM-7(a)
-  - NIST-800-53-CM-7(b)
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sshd_disable_kerb_auth
-
 - name: Disable SSH Root Login - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -37841,33 +37841,6 @@
   - sshd_disable_root_login
 
 - name: Disable SSH Root Login - Activate changed SSH configuration
-  block:
-  - name: Inspect SSH daemon service state
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - is-active
-      - sshd.service
-    register: _sshd_service_state
-    changed_when: false
-    failed_when: _sshd_service_state.rc not in [0, 3, 4]
-  - name: Validate complete SSH daemon configuration before reload
-    ansible.builtin.command:
-      argv:
-      - /usr/sbin/sshd
-      - -t
-      - -f
-      - /etc/ssh/sshd_config
-    changed_when: false
-    when: _sshd_service_state.rc == 0
-  - name: Reload the running SSH daemon
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - reload
-      - sshd.service
-    changed_when: true
-    when: _sshd_service_state.rc == 0
   when:
   - DISA_STIG_RHEL_08_010550 | bool
   - low_complexity | bool
@@ -37903,6 +37876,33 @@
   - restrict_strategy
   - sshd_disable_root_login
 
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
 - name: Disable SSH Support for User Known Hosts - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -38013,6 +38013,31 @@
   - sshd_disable_user_known_hosts
 
 - name: Disable SSH Support for User Known Hosts - Activate changed SSH configuration
+  when:
+  - DISA_STIG_RHEL_08_010520 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_user_known_hosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
+  tags:
+  - CCE-80902-0
+  - DISA-STIG-RHEL-08-010520
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_user_known_hosts
+
   block:
   - name: Inspect SSH daemon service state
     ansible.builtin.command:
@@ -38040,31 +38065,6 @@
       - sshd.service
     changed_when: true
     when: _sshd_service_state.rc == 0
-  when:
-  - DISA_STIG_RHEL_08_010520 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sshd_disable_user_known_hosts | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - not ansible_check_mode
-  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
-  tags:
-  - CCE-80902-0
-  - DISA-STIG-RHEL-08-010520
-  - NIST-800-53-AC-17(a)
-  - NIST-800-53-CM-6(a)
-  - NIST-800-53-CM-7(a)
-  - NIST-800-53-CM-7(b)
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sshd_disable_user_known_hosts
-
 - name: Disable X11 Forwarding - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -38172,6 +38172,30 @@
   - sshd_disable_x11_forwarding
 
 - name: Disable X11 Forwarding - Activate changed SSH configuration
+  when:
+  - DISA_STIG_RHEL_08_040340 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_x11_forwarding | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
+  tags:
+  - CCE-83360-8
+  - DISA-STIG-RHEL-08-040340
+  - NIST-800-53-CM-6(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_x11_forwarding
+
   block:
   - name: Inspect SSH daemon service state
     ansible.builtin.command:
@@ -38199,30 +38223,6 @@
       - sshd.service
     changed_when: true
     when: _sshd_service_state.rc == 0
-  when:
-  - DISA_STIG_RHEL_08_040340 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sshd_disable_x11_forwarding | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - not ansible_check_mode
-  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
-  tags:
-  - CCE-83360-8
-  - DISA-STIG-RHEL-08-040340
-  - NIST-800-53-CM-6(b)
-  - PCI-DSSv4-2.2
-  - PCI-DSSv4-2.2.6
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sshd_disable_x11_forwarding
-
 - name: Do Not Allow SSH Environment Options - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -38348,33 +38348,6 @@
   - sshd_do_not_permit_user_env
 
 - name: Do Not Allow SSH Environment Options - Activate changed SSH configuration
-  block:
-  - name: Inspect SSH daemon service state
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - is-active
-      - sshd.service
-    register: _sshd_service_state
-    changed_when: false
-    failed_when: _sshd_service_state.rc not in [0, 3, 4]
-  - name: Validate complete SSH daemon configuration before reload
-    ansible.builtin.command:
-      argv:
-      - /usr/sbin/sshd
-      - -t
-      - -f
-      - /etc/ssh/sshd_config
-    changed_when: false
-    when: _sshd_service_state.rc == 0
-  - name: Reload the running SSH daemon
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - reload
-      - sshd.service
-    changed_when: true
-    when: _sshd_service_state.rc == 0
   when:
   - DISA_STIG_RHEL_08_010830 | bool
   - low_complexity | bool
@@ -38405,6 +38378,33 @@
   - restrict_strategy
   - sshd_do_not_permit_user_env
 
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
 - name: Enable Use of Strict Mode Checking - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -38512,6 +38512,30 @@
   - sshd_enable_strictmodes
 
 - name: Enable Use of Strict Mode Checking - Activate changed SSH configuration
+  when:
+  - DISA_STIG_RHEL_08_010500 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_strictmodes | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
+  tags:
+  - CCE-80904-6
+  - DISA-STIG-RHEL-08-010500
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6
+  - NIST-800-53-CM-6(a)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_strictmodes
+
   block:
   - name: Inspect SSH daemon service state
     ansible.builtin.command:
@@ -38539,30 +38563,6 @@
       - sshd.service
     changed_when: true
     when: _sshd_service_state.rc == 0
-  when:
-  - DISA_STIG_RHEL_08_010500 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sshd_enable_strictmodes | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - not ansible_check_mode
-  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
-  tags:
-  - CCE-80904-6
-  - DISA-STIG-RHEL-08-010500
-  - NIST-800-53-AC-17(a)
-  - NIST-800-53-AC-6
-  - NIST-800-53-CM-6(a)
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sshd_enable_strictmodes
-
 - name: Enable SSH Warning Banner - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -38679,33 +38679,6 @@
   - sshd_enable_warning_banner
 
 - name: Enable SSH Warning Banner - Activate changed SSH configuration
-  block:
-  - name: Inspect SSH daemon service state
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - is-active
-      - sshd.service
-    register: _sshd_service_state
-    changed_when: false
-    failed_when: _sshd_service_state.rc not in [0, 3, 4]
-  - name: Validate complete SSH daemon configuration before reload
-    ansible.builtin.command:
-      argv:
-      - /usr/sbin/sshd
-      - -t
-      - -f
-      - /etc/ssh/sshd_config
-    changed_when: false
-    when: _sshd_service_state.rc == 0
-  - name: Reload the running SSH daemon
-    ansible.builtin.command:
-      argv:
-      - systemctl
-      - reload
-      - sshd.service
-    changed_when: true
-    when: _sshd_service_state.rc == 0
   when:
   - DISA_STIG_RHEL_08_010040 | bool
   - low_complexity | bool
@@ -38733,6 +38706,33 @@
   - restrict_strategy
   - sshd_enable_warning_banner
 
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
 - name: Enable SSH Print Last Log - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -38837,6 +38837,29 @@
   - sshd_print_last_log
 
 - name: Enable SSH Print Last Log - Activate changed SSH configuration
+  when:
+  - DISA_STIG_RHEL_08_020350 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_print_last_log | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
+  tags:
+  - CCE-82281-7
+  - DISA-STIG-RHEL-08-020350
+  - NIST-800-53-AC-9
+  - NIST-800-53-AC-9(1)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_print_last_log
+
   block:
   - name: Inspect SSH daemon service state
     ansible.builtin.command:
@@ -38864,29 +38887,6 @@
       - sshd.service
     changed_when: true
     when: _sshd_service_state.rc == 0
-  when:
-  - DISA_STIG_RHEL_08_020350 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sshd_print_last_log | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - not ansible_check_mode
-  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
-  tags:
-  - CCE-82281-7
-  - DISA-STIG-RHEL-08-020350
-  - NIST-800-53-AC-9
-  - NIST-800-53-AC-9(1)
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sshd_print_last_log
-
 - name: Force frequent session key renegotiation - Record SSH configuration before remediation
   ansible.builtin.stat:
     path: /etc/ssh/sshd_config
@@ -38985,6 +38985,27 @@
   - sshd_rekey_limit
 
 - name: Force frequent session key renegotiation - Activate changed SSH configuration
+  when:
+  - DISA_STIG_RHEL_08_040161 | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - sshd_rekey_limit | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
+  tags:
+  - CCE-82177-7
+  - DISA-STIG-RHEL-08-040161
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - sshd_rekey_limit
+
   block:
   - name: Inspect SSH daemon service state
     ansible.builtin.command:
@@ -39012,27 +39033,6 @@
       - sshd.service
     changed_when: true
     when: _sshd_service_state.rc == 0
-  when:
-  - DISA_STIG_RHEL_08_040161 | bool
-  - configure_strategy | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - sshd_rekey_limit | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - not ansible_check_mode
-  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
-  tags:
-  - CCE-82177-7
-  - DISA-STIG-RHEL-08-040161
-  - configure_strategy
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - sshd_rekey_limit
-
 - name: Setting unquoted shell-style assignment of 'SSH_USE_STRONG_RNG' to '32' in '/etc/sysconfig/sshd'
   block:
   - name: Check for duplicate values
@@ -39183,6 +39183,28 @@
   - sshd_x11_use_localhost
 
 - name: Prevent remote hosts from connecting to the proxy display - Activate changed SSH configuration
+  when:
+  - DISA_STIG_RHEL_08_040341 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_x11_use_localhost | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
+  tags:
+  - CCE-84058-7
+  - DISA-STIG-RHEL-08-040341
+  - NIST-800-53-CM-6(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_x11_use_localhost
+
   block:
   - name: Inspect SSH daemon service state
     ansible.builtin.command:
@@ -39210,28 +39232,6 @@
       - sshd.service
     changed_when: true
     when: _sshd_service_state.rc == 0
-  when:
-  - DISA_STIG_RHEL_08_040341 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sshd_x11_use_localhost | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - not ansible_check_mode
-  - _sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')
-  tags:
-  - CCE-84058-7
-  - DISA-STIG-RHEL-08-040341
-  - NIST-800-53-CM-6(b)
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sshd_x11_use_localhost
-
 - name: Certificate status checking in SSSD - Ensure sssd config directory exists
   ansible.builtin.file:
     path: /etc/sssd/conf.d
