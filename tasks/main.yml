@@ -15145,6 +15145,39 @@
     _accounts_maximum_age_token: '{{ (_accounts_maximum_age_lines | first | default('''')) | regex_replace(''^[ \t]*PASS_MAX_DAYS[ \t]*'', '''') | regex_replace(''[ \t\r]+$'', '''') }}'
     _accounts_maximum_age_value: '{{ (_accounts_maximum_age_token | int(base=16)) if (_accounts_maximum_age_token is match(''^[+]?0[xX]'')) else ((_accounts_maximum_age_token | int(base=8)) if (_accounts_maximum_age_token is match(''^[+]?0[0-7]*$'')) else (_accounts_maximum_age_token | int(base=10))) }}'
     _accounts_maximum_age_nul: "\0"
+  when:
+  - DISA_STIG_RHEL_08_020200 | bool
+  - accounts_maximum_age_login_defs | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - '"shadow-utils" in ansible_facts.packages'
+  tags:
+  - CCE-80647-1
+  - CJIS-5.6.2.1
+  - DISA-STIG-RHEL-08-020200
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-IA-5(1)(d)
+  - NIST-800-53-IA-5(f)
+  - PCI-DSS-Req-8.2.4
+  - PCI-DSSv4-8.3
+  - PCI-DSSv4-8.3.9
+  - accounts_maximum_age_login_defs
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+
   block:
   - name: Validate the selected maximum password-age ceiling
     ansible.builtin.assert:
@@ -15203,39 +15236,6 @@
       mode: '0644'
     when:
     - (_accounts_maximum_age_lines | length == 0) or (_accounts_maximum_age_value | int == -1) or (_accounts_maximum_age_value | int > var_accounts_maximum_age_login_defs | int)
-  when:
-  - DISA_STIG_RHEL_08_020200 | bool
-  - accounts_maximum_age_login_defs | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - '"kernel-core" in ansible_facts.packages'
-  - '"shadow-utils" in ansible_facts.packages'
-  tags:
-  - CCE-80647-1
-  - CJIS-5.6.2.1
-  - DISA-STIG-RHEL-08-020200
-  - NIST-800-171-03.05.07
-  - NIST-800-171-03.05.12
-  - NIST-800-171-03.15.01
-  - NIST-800-172-03.05.02E
-  - NIST-800-172-03.05.04E
-  - NIST-800-172-03.05.05E
-  - NIST-800-53-CM-6(a)
-  - NIST-800-53-IA-5(1)(d)
-  - NIST-800-53-IA-5(f)
-  - PCI-DSS-Req-8.2.4
-  - PCI-DSSv4-8.3
-  - PCI-DSSv4-8.3.9
-  - accounts_maximum_age_login_defs
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-
 - name: Set Password Minimum Age
   ansible.builtin.lineinfile:
     create: true
